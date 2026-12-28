@@ -16,9 +16,18 @@ if not exist "%arquivo%" (
 )
 
 :: ===========================================
-:: Função para escolher uma palavra aleatória do arquivo palavras.txt
+:: Função para carregar palavras do arquivo para um array
+set totalDePalavras=0
+for /f "usebackq delims=" %%p in ("%arquivo%") do (
+    set /a totalDePalavras+=1
+    set "palavra[!totalDePalavras!]=%%p"
+)
 
-echo Bem-vindo ao Jogo da Forca!
+:: ===========================================
+:: Sorteia uma palavra aleatória
+set /a palavraAleatoria=!random! %% totalDePalavras + 1
+set "palavraEscolhida=!palavra[%palavraAleatoria%]!"
+echo Palavra escolhida: !palavraEscolhida!
 
 pause 
 exit /b 0
