@@ -29,6 +29,22 @@ set /a palavraAleatoria=!random! %% totalDePalavras + 1
 set "palavraEscolhida=!palavra[%palavraAleatoria%]!"
 echo Palavra escolhida: !palavraEscolhida!
 
+
+:: ===========================================
+:: medir a palavra escolhida
+
+set "tamanhoPalavra=0"
+
+for /l %%i in (0,1,10000) do (
+    if "!palavraEscolhida:~%%i,1!"=="" (
+        set "tamanhoPalavra=%%i"
+        goto :fimMedir
+    ) 
+)
+
+:fimMedir
+echo Tamanho da palavra: !tamanhoPalavra!
+
 pause 
 exit /b 0
 
