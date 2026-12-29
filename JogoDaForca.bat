@@ -45,6 +45,36 @@ for /l %%i in (0,1,10000) do (
 :fimMedir
 echo Tamanho da palavra: !tamanhoPalavra!
 
+
+:: ===========================================
+:: Inicializar variáveis do jogo
+
+set "alfabeto=ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+:jogo
+choice /c %alfabeto% /n /m "Escolha uma letra: " > nul
+:: '/c' define as opções válidas (A-Z)
+:: '/n' oculta a lista de opções
+:: '/m' exibe a mensagem solicitando a escolha da letra
+
+set /a indice=%errorlevel%-1
+set "letraEscolhida=!alfabeto:~%indice%,1!"
+
+if defined letraUsada[%letraEscolhida%] (
+    echo Voce ja escolheu a letra %letraEscolhida%. Tente novamente.
+    timeout /t 1 > nul
+    goto jogo
+)
+
+set "letraUsada[%letraEscolhida%]=1"
+set "letrasTentadas=!letrasTentadas! %letraEscolhida%"
+
+goto jogo
+
+
+
+:: ===========================================
+:: Final
 pause 
 exit /b 0
 
