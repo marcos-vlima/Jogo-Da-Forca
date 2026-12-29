@@ -45,11 +45,11 @@ for /l %%i in (0,1,10000) do (
 :fimMedir
 echo Tamanho da palavra: !tamanhoPalavra!
 
-goto desenharForca
 :: ===========================================
 :: Inicializar variáveis do jogo
 
 set "alfabeto=ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+set /a erros=0
 
 :jogo
 choice /c %alfabeto% /n /m "Escolha uma letra: " > nul
@@ -69,6 +69,14 @@ if defined letraUsada[%letraEscolhida%] (
 set "letraUsada[%letraEscolhida%]=1"
 set "letrasTentadas=!letrasTentadas! %letraEscolhida%"
 
+if "!palavraEscolhida!"=="!palavraEscolhida:%letraEscolhida%=!" (
+    set /a erros+=1
+    echo A letra %letraEscolhida% nao esta na palavra.
+) else (
+    echo A letra %letraEscolhida% esta na palavra!
+)
+
+goto desenharForca
 goto jogo
 
 
@@ -76,24 +84,21 @@ goto jogo
 :: Desenhar a forca 
 
 :desenharForca
-set "cabeca= " & set "tronco= "
-set "bracoEsquerdo= " & set "bracoDireito= "
-set "pernaEsquerda= " & set "pernaDireita= "
+
+set "cabeca= "
+set "tronco= "
+set "bracoEsquerdo= "
+set "bracoDireito= "
+set "pernaEsquerda= "
+set "pernaDireita= "
 
 :: contagem de erros
-:: if %erros% geq 1 set "cabeca=O"
-:: if %erros% geq 2 set "tronco=|"
-:: if %erros% geq 3 set "bracoEsquerdo=/"
-:: if %erros% geq 4 set "bracoDireito=\"
-:: if %erros% geq 5 set "pernaEsquerda=/"
-:: if %erros% geq 6 set "pernaDireita=\"
-
-set "cabeca=O"       
-set "tronco=|"       
-set "bracoEsquerdo=/"
-set "bracoDireito=\" 
-set "pernaEsquerda=/"
-set "pernaDireita=\" 
+if %erros% geq 1 set "cabeca=O"
+if %erros% geq 2 set "tronco=|"
+if %erros% geq 3 set "bracoEsquerdo=/"
+if %erros% geq 4 set "bracoDireito=\"
+if %erros% geq 5 set "pernaEsquerda=/"
+if %erros% geq 6 set "pernaDireita=\"
 
 echo     +---+
 echo     ^|   ^|
@@ -102,7 +107,8 @@ echo     ^|  !bracoEsquerdo!!tronco!!bracoDireito!
 echo     ^|  !pernaEsquerda! !pernaDireita!
 echo     ^|
 echo   =========
-goto :eof
+
+goto :jogo
 
 
 
