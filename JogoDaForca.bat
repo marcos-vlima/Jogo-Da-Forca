@@ -45,7 +45,7 @@ for /l %%i in (0,1,10000) do (
 :fimMedir
 echo Tamanho da palavra: !tamanhoPalavra!
 
-
+goto desenharForca
 :: ===========================================
 :: Inicializar variáveis do jogo
 
@@ -70,6 +70,39 @@ set "letraUsada[%letraEscolhida%]=1"
 set "letrasTentadas=!letrasTentadas! %letraEscolhida%"
 
 goto jogo
+
+
+:: ===========================================
+:: Desenhar a forca 
+
+:desenharForca
+set "cabeca= " & set "tronco= "
+set "bracoEsquerdo= " & set "bracoDireito= "
+set "pernaEsquerda= " & set "pernaDireita= "
+
+:: contagem de erros
+:: if %erros% geq 1 set "cabeca=O"
+:: if %erros% geq 2 set "tronco=|"
+:: if %erros% geq 3 set "bracoEsquerdo=/"
+:: if %erros% geq 4 set "bracoDireito=\"
+:: if %erros% geq 5 set "pernaEsquerda=/"
+:: if %erros% geq 6 set "pernaDireita=\"
+
+set "cabeca=O"       
+set "tronco=|"       
+set "bracoEsquerdo=/"
+set "bracoDireito=\" 
+set "pernaEsquerda=/"
+set "pernaDireita=\" 
+
+echo     +---+
+echo     ^|   ^|
+echo     ^|   !cabeca!
+echo     ^|  !bracoEsquerdo!!tronco!!bracoDireito!
+echo     ^|  !pernaEsquerda! !pernaDireita!
+echo     ^|
+echo   =========
+goto :eof
 
 
 
