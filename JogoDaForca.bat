@@ -17,7 +17,9 @@ if not exist "%arquivo%" (
 
 :: ===========================================
 :: Função para carregar palavras do arquivo para um array
+
 set totalDePalavras=0
+
 for /f "usebackq delims=" %%p in ("%arquivo%") do (
     set /a totalDePalavras+=1
     set "palavra[!totalDePalavras!]=%%p"
@@ -25,10 +27,9 @@ for /f "usebackq delims=" %%p in ("%arquivo%") do (
 
 :: ===========================================
 :: Sorteia uma palavra aleatória
+
 set /a palavraAleatoria=!random! %% totalDePalavras + 1
 set "palavraEscolhida=!palavra[%palavraAleatoria%]!"
-echo Palavra escolhida: !palavraEscolhida!
-
 
 :: ===========================================
 :: medir a palavra escolhida
@@ -43,14 +44,12 @@ for /l %%i in (0,1,10000) do (
 )
 
 :fimMedir
-echo Tamanho da palavra: !tamanhoPalavra!
 
 :: ===========================================
 :: Inicializar variáveis do jogo
 
 set "alfabeto=ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 set /a erros=0
-set /a letrasCertas=0
 
 :jogo
 cls
@@ -59,12 +58,13 @@ call :desenharForca
 call :escreverLetras
 
 if %erros% geq 6 (
-    echo Voce perdeu! A palavra era: !palavraEscolhida!
+    echo Voce perdeu. A palavra era: !palavraEscolhida!
     goto :final
 )
 
-if %letrasCertas% geq %tamanhoPalavra% (
-    echo Parabens! Voce ganhou! A palavra era: !palavraEscolhida!
+:: se nao sobrou nenhum "_", a palavra esta completa
+if "!palavraExibida!"=="!palavraExibida:_=!" (
+    echo Parabens, voce ganhou.
     goto :final
 )
 
@@ -88,10 +88,7 @@ set "letrasTentadas=!letrasTentadas! %letraEscolhida%"
 if "!palavraEscolhida!"=="!palavraEscolhida:%letraEscolhida%=!" (
     set /a erros+=1
     echo A letra %letraEscolhida% nao esta na palavra.
-) else (
-    echo A letra %letraEscolhida% esta na palavra!
-    set /a letrasCertas +=1
-)
+) 
 
 goto jogo
 
@@ -100,7 +97,6 @@ goto jogo
 :: Desenhar a forca 
 
 :desenharForca
-:escreverForca
 
 set "cabeca= "
 set "tronco= "
@@ -127,24 +123,21 @@ echo   =========
 
 goto :eof
 
-
-
-
 :: ===========================================
 :: Escrever letras escolhidas
 
 :escreverLetras
 set "palavraExibida="
 set /a ultimoIndice=tamanhoPalavra-1
+
 for /l %%i in (0,1,!ultimoIndice!) do (
+
     set "letra=!palavraEscolhida:~%%i,1!"
-    for %%l in (!letra!) do (
-        if defined letraUsada[%%l] (
-            set "palavraExibida=!palavraExibida!!letra! "
-            ) else (
-                set "palavraExibida=!palavraExibida!_ "
-            )
-        )
+
+    if defined letraUsada[!letra!] (
+        set "palavraExibida=!palavraExibida!!letra! "
+    ) else (
+        set "palavraExibida=!palavraExibida!_ "
     )
 )
 
@@ -152,12 +145,8 @@ echo Palavra: !palavraExibida!
 goto :eof
 
 
-
 :: ===========================================
 :: Final
 :final
 pause
 exit /b 0
-
-
-
