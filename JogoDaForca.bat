@@ -50,8 +50,24 @@ echo Tamanho da palavra: !tamanhoPalavra!
 
 set "alfabeto=ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 set /a erros=0
+set /a letrasCertas=0
 
 :jogo
+cls
+
+call :desenharForca
+call :escreverLetras
+
+if %erros% geq 6 (
+    echo Voce perdeu! A palavra era: !palavraEscolhida!
+    goto :final
+)
+
+if %letrasCertas% geq %tamanhoPalavra% (
+    echo Parabens! Voce ganhou! A palavra era: !palavraEscolhida!
+    goto :final
+)
+
 choice /c %alfabeto% /n /m "Escolha uma letra: " > nul
 :: '/c' define as opções válidas (A-Z)
 :: '/n' oculta a lista de opções
@@ -74,9 +90,9 @@ if "!palavraEscolhida!"=="!palavraEscolhida:%letraEscolhida%=!" (
     echo A letra %letraEscolhida% nao esta na palavra.
 ) else (
     echo A letra %letraEscolhida% esta na palavra!
+    set /a letrasCertas +=1
 )
 
-goto desenharForca
 goto jogo
 
 
@@ -84,6 +100,7 @@ goto jogo
 :: Desenhar a forca 
 
 :desenharForca
+:escreverForca
 
 set "cabeca= "
 set "tronco= "
@@ -108,13 +125,38 @@ echo     ^|  !pernaEsquerda! !pernaDireita!
 echo     ^|
 echo   =========
 
-goto :jogo
+goto :eof
+
+
+
+
+:: ===========================================
+:: Escrever letras escolhidas
+
+:escreverLetras
+set "palavraExibida="
+set /a ultimoIndice=tamanhoPalavra-1
+for /l %%i in (0,1,!ultimoIndice!) do (
+    set "letra=!palavraEscolhida:~%%i,1!"
+    for %%l in (!letra!) do (
+        if defined letraUsada[%%l] (
+            set "palavraExibida=!palavraExibida!!letra! "
+            ) else (
+                set "palavraExibida=!palavraExibida!_ "
+            )
+        )
+    )
+)
+
+echo Palavra: !palavraExibida!
+goto :eof
 
 
 
 :: ===========================================
 :: Final
-pause 
+:final
+pause
 exit /b 0
 
 
